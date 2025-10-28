@@ -64,3 +64,28 @@ form.addEventListener('submit', function(e) {
 });
 
 document.getElementById('btn-limpar').addEventListener('click', limparCampos);
+
+//mexendo com editar e excluir
+tbody.addEventListener('click', function(e) {
+  const botao = e.target;
+  const i = botao.dataset.i;
+  if (!i) return;
+
+  if (botao.classList.contains('editar')) {
+    const f = funcionarios[i];
+    nome.value = f.nome;
+    idade.value = f.idade;
+    cargo.value = f.cargo;
+    salario.value = f.salario;
+    indiceEdicao = i;
+    console.log("Editando:", f.nome);
+  }
+
+  if (botao.classList.contains('excluir')) {
+    if (confirm("Tem certeza que deseja excluir?")) {
+      funcionarios.splice(i, 1);
+      atualizarTabela();
+      alert("Funcionário removido!");
+    }
+  }
+});
