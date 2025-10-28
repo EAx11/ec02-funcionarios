@@ -49,9 +49,11 @@ function atualizarTabela() {
   });
 }
 
-form.addEventListener('submit', function(e) {
+// Evento de cadastro com arrow function
+form.addEventListener('submit', (e) => {
   e.preventDefault();
   const novo = new Funcionario(nome.value, idade.value, cargo.value, salario.value);
+
   if (indiceEdicao === null) {
     funcionarios.push(novo);
     alert("Funcionário cadastrado!");
@@ -59,14 +61,13 @@ form.addEventListener('submit', function(e) {
     funcionarios[indiceEdicao] = novo;
     alert("Funcionário atualizado!");
   }
+
   atualizarTabela();
   limparCampos();
 });
 
-document.getElementById('btn-limpar').addEventListener('click', limparCampos);
-
-//mexendo com editar e excluir
-tbody.addEventListener('click', function(e) {
+// Trabalhando com editar e excluir
+tbody.addEventListener('click', (e) => {
   const botao = e.target;
   const i = botao.dataset.i;
   if (!i) return;
@@ -89,3 +90,4 @@ tbody.addEventListener('click', function(e) {
     }
   }
 });
+
