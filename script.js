@@ -91,3 +91,30 @@ tbody.addEventListener('click', (e) => {
   }
 });
 
+// Relatórios
+document.getElementById('btn-maiores').addEventListener('click', () => {
+  const altos = funcionarios.filter(f => f.salario > 5000);
+  saida.textContent = altos.length
+    ? altos.map(f => f.toString()).join('\n')
+    : "Nenhum funcionário com salário acima de 5000.";
+});
+
+document.getElementById('btn-media').addEventListener('click', () => {
+  const media = funcionarios.reduce((total, f) => total + f.salario, 0) / (funcionarios.length || 1);
+  saida.textContent = `Média salarial: R$ ${media.toFixed(2)}`;
+});
+
+document.getElementById('btn-cargos').addEventListener('click', () => {
+  const cargosUnicos = [...new Set(funcionarios.map(f => f.cargo))];
+  saida.textContent = cargosUnicos.length
+    ? "Cargos únicos:\n- " + cargosUnicos.join("\n- ")
+    : "Nenhum cargo cadastrado.";
+});
+
+document.getElementById('btn-maiusculo').addEventListener('click', () => {
+  const nomes = funcionarios.map(f => f.nome.toUpperCase());
+  saida.textContent = nomes.length
+    ? "Nomes em maiúsculo:\n- " + nomes.join("\n- ")
+    : "Nenhum funcionário cadastrado.";
+});
+
